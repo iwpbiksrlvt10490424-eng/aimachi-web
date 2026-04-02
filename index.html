@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>まんなか — みんなにちょうどいい集合場所</title>
+  <meta name="description" content="グループ全員にとってベストな集合場所を自動で提案するiOSアプリ。">
+  <meta property="og:title" content="まんなか">
+  <meta property="og:description" content="グループ全員にとってベストな集合場所を自動で提案するiOSアプリ。">
+  <meta property="og:image" content="https://aimachi.jp/assets/icon.png">
+  <meta property="og:url" content="https://aimachi.jp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icon.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #FF6B81;
+      --primary-dark: #e05570;
+      --bg: #FFF7F8;
+      --text: #1a1a1a;
+      --text-sub: #666;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(160deg, #FF6B81 0%, #ff8fa3 100%);
+      color: #fff;
+      text-align: center;
+      padding: 80px 24px 96px;
+    }
+
+    .hero-icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.92;
+      max-width: 480px;
+      margin: 0 auto 40px;
+    }
+
+    .badge-link {
+      display: inline-block;
+    }
+
+    .badge-link img {
+      height: 52px;
+    }
+
+    .badge-soon {
+      display: inline-block;
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.5);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Wave ── */
+    .wave {
+      display: block;
+      margin-top: -2px;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ── Features ── */
+    .features {
+      padding: 64px 24px 72px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 48px;
+      color: var(--text);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .feature-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+
+    /* ── Steps ── */
+    .steps {
+      background: #fff;
+      padding: 64px 24px 72px;
+    }
+
+    .steps-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .step-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: linear-gradient(160deg, #FF6B81 0%, #ff8fa3 100%);
+      color: #fff;
+      text-align: center;
+      padding: 64px 24px;
+    }
+
+    .cta h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      opacity: 0.9;
+      margin-bottom: 36px;
+      font-size: 1rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #1a1a1a;
+      color: #aaa;
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+      margin: 0 12px;
+    }
+
+    footer a:hover {
+      color: var(--primary);
+    }
+
+    .footer-links {
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .section-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img class="hero-icon" src="/assets/icon.png" alt="まんなかアイコン">
+    <h1>まんなか</h1>
+    <p>メンバー全員にとって<br>ちょうどいい集合場所を、自動で見つける</p>
+    <span class="badge-soon">App Store 近日公開</span>
+  </section>
+
+  <!-- Wave -->
+  <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,0 L0,0 Z" fill="#FF6B81"/>
+  </svg>
+
+  <!-- Features -->
+  <section class="features">
+    <h2 class="section-title">こんなアプリです</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">📍</span>
+        <h3>中間点を自動計算</h3>
+        <p>各メンバーの最寄り駅を入力するだけ。全員にとって公平な集合駅を自動で算出します。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🍽</span>
+        <h3>お店まで提案</h3>
+        <p>集合場所の近くにあるレストランやカフェを、評価・距離・予約可否でスコアリングして提案。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">👥</span>
+        <h3>グループでかんたん</h3>
+        <p>何人でも対応。よく使う駅を登録しておけば、次回からワンタップで入力完了。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="steps">
+    <div class="steps-inner">
+      <h2 class="section-title">使い方</h2>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>メンバーの最寄り駅を入力</h3>
+          <p>集まるメンバーの出発駅をそれぞれ登録します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>集合駅を自動決定</h3>
+          <p>全員の移動時間が均等になる駅をアプリが計算します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>お店を選んで完了</h3>
+          <p>近くのおすすめ店舗一覧からお気に入りを選ぶだけ。あとは集合するだけです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>近日公開</h2>
+    <p>App Store でリリース予定です。お楽しみに。</p>
+    <span class="badge-soon">もうすぐ登場</span>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="/privacy">プライバシーポリシー</a>
+      <a href="/contact">お問い合わせ</a>
+    </div>
+    <p>&copy; 2025 まんなか</p>
+  </footer>
+
+</body>
+</html>
